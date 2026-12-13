@@ -191,25 +191,18 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
             </button>
           )}
 
-          {sectioned && (
-            <div className="flex flex-wrap gap-1 mb-4 border-b border-border">
-              {SECTION_TABS.map((sec) => {
-                const active = sec.id === activeSection;
-                return (
-                  <button
-                    key={sec.id}
-                    onClick={() => setActiveSection(sec.id)}
-                    className={`relative px-4 py-2.5 font-naskh text-sm md:text-base font-semibold transition-colors ${
-                      active ? 'text-primary' : 'text-text-muted hover:text-primary'
-                    }`}
-                  >
-                    {t({ ar: sec.ar, en: sec.en })}
-                    {active && <span className="absolute inset-x-2 -bottom-px h-[3px] rounded-full bg-secondary" />}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          {sectioned && (() => {
+            // Only the chosen section's own options show; the other sections are reached via the cards.
+            const sec = SECTION_TABS.find((s) => s.id === activeSection);
+            return sec ? (
+              <div className="mb-4 border-b border-border pb-2.5 flex items-center gap-2.5">
+                <span className="text-xl text-secondary-dark" aria-hidden>{sec.icon}</span>
+                <span className={`${isAr ? 'font-naskh' : 'font-cormorant'} text-lg md:text-xl font-bold text-primary`}>
+                  {t({ ar: sec.ar, en: sec.en })}
+                </span>
+              </div>
+            ) : null;
+          })()}
 
           {sectioned && activeSection === 'complete' && (
             <div className="flex flex-wrap gap-2 mb-4">
