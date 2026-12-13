@@ -11,6 +11,8 @@ export interface LibraryEntry {
   section?: 'animated' | 'real' | 'complete';
   /** Complete-video sub-group: animated-drawings videos or kids videos. Defaults to 'animated'. */
   sub?: 'animated' | 'kids';
+  /** Complete-video compilation size: 10 videos, 20 videos, or all 99 Names. Defaults to '10'. */
+  merge?: '10' | '20' | '99';
   /** Public path to an audio file (e.g. '/audio/foo.mp3') — renders an inline audio player. */
   audio?: string;
 }
@@ -377,8 +379,9 @@ export const libraryData: LibraryItem[] = [
 
 
       // ── Complete Videos ── set sub: 'animated' (الفيديوهات الرسمات المتحركة) or sub: 'kids' (فيديوهات الاطفال)
+      //    and merge: '10' (مدمج ١٠ فيديوهات) | '20' (مدمج ٢٠ فيديو) | '99' (مدمج الـ ٩٩ اسماً)
 
-      { t: 'كامل', meta: 'فيديو', tEn: 'Complete', metaEn: 'Video', section: 'complete', sub: 'animated', lang: 'ar', video: 'a2bd6344ed08c300a77419067ee1481f' }
+      { t: 'كامل', meta: 'فيديو', tEn: 'Complete', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: 'a2bd6344ed08c300a77419067ee1481f' }
 
     ],
   },

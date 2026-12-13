@@ -25,6 +25,13 @@ const SUB_TABS: { id: 'animated' | 'kids'; ar: string; en: string }[] = [
   { id: 'kids', ar: 'فيديوهات الاطفال', en: 'Kids Videos' },
 ];
 
+// Shown below the language tabs inside "Complete Video".
+const MERGE_TABS: { id: '10' | '20' | '99'; ar: string; en: string }[] = [
+  { id: '10', ar: 'مدمج ١٠ فيديوهات', en: '10 videos merged' },
+  { id: '20', ar: 'مدمج ٢٠ فيديو', en: '20 videos merged' },
+  { id: '99', ar: 'مدمج الـ ٩٩ اسماً', en: 'All 99 Names merged' },
+];
+
 const LANG_TABS: { id: 'ar' | 'en' | 'ur'; ar: string; en: string }[] = [
   { id: 'ar', ar: 'العربية', en: 'Arabic' },
   { id: 'en', ar: 'الإنجليزية', en: 'English' },
@@ -38,6 +45,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   const [activeSection, setActiveSection] = useState<'animated' | 'real' | 'complete'>('animated');
   const [activeLang, setActiveLang] = useState<'ar' | 'en' | 'ur'>('ar');
   const [activeSub, setActiveSub] = useState<'animated' | 'kids'>('animated');
+  const [activeMerge, setActiveMerge] = useState<'10' | '20' | '99'>('10');
   const configured = streamConfigured();
 
   // The kids corner has two levels of tabs: main section (Animated/Real/Complete) × language.
@@ -46,6 +54,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   const visibleEntries = item.entries.filter((e) => {
     if (sectioned && e.section !== activeSection) return false;
     if (sectioned && activeSection === 'complete' && (e.sub ?? 'animated') !== activeSub) return false;
+    if (sectioned && activeSection === 'complete' && (e.merge ?? '10') !== activeMerge) return false;
     if (tabbed && e.lang !== activeLang) return false;
     return true;
   });
@@ -162,6 +171,28 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                     }`}
                   >
                     {t({ ar: tab.ar, en: tab.en })}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {sectioned && activeSection === 'complete' && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {MERGE_TABS.map((m) => {
+                const active = m.id === activeMerge;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => setActiveMerge(m.id)}
+                    aria-pressed={active}
+                    className={`rounded-full border px-5 py-2 font-naskh text-sm font-semibold transition-colors ${
+                      active
+                        ? 'bg-secondary/20 border-secondary text-primary'
+                        : 'bg-cream-light border-secondary/40 text-primary hover:bg-secondary/10'
+                    }`}
+                  >
+                    {t({ ar: m.ar, en: m.en })}
                   </button>
                 );
               })}
