@@ -15,8 +15,14 @@ interface LibraryDetailViewProps {
 
 const SECTION_TABS: { id: 'animated' | 'real' | 'complete'; ar: string; en: string }[] = [
   { id: 'animated', ar: 'رسوم متحركة', en: 'Animated Videos' },
-  { id: 'real', ar: 'فيديوهات حقيقية', en: 'Real Videos' },
+  { id: 'real', ar: 'فيديوهات الاطفال', en: 'Kids Videos' },
   { id: 'complete', ar: 'الفيديو الكامل', en: 'Complete Video' },
+];
+
+// Shown above the language tabs inside "Complete Video".
+const SUB_TABS: { id: 'animated' | 'kids'; ar: string; en: string }[] = [
+  { id: 'animated', ar: 'الفيديوهات الرسمات المتحركة', en: 'Animated Drawings Videos' },
+  { id: 'kids', ar: 'فيديوهات الاطفال', en: 'Kids Videos' },
 ];
 
 const LANG_TABS: { id: 'ar' | 'en' | 'ur'; ar: string; en: string }[] = [
@@ -31,6 +37,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   const [video, setVideo] = useState<{ uid: string; title: string } | null>(null);
   const [activeSection, setActiveSection] = useState<'animated' | 'real' | 'complete'>('animated');
   const [activeLang, setActiveLang] = useState<'ar' | 'en' | 'ur'>('ar');
+  const [activeSub, setActiveSub] = useState<'animated' | 'kids'>('animated');
   const configured = streamConfigured();
 
   // The kids corner has two levels of tabs: main section (Animated/Real/Complete) × language.
@@ -38,6 +45,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   const tabbed = item.entries.some((e) => e.lang);
   const visibleEntries = item.entries.filter((e) => {
     if (sectioned && e.section !== activeSection) return false;
+    if (sectioned && activeSection === 'complete' && (e.sub ?? 'animated') !== activeSub) return false;
     if (tabbed && e.lang !== activeLang) return false;
     return true;
   });
@@ -113,6 +121,28 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                   >
                     {t({ ar: sec.ar, en: sec.en })}
                     {active && <span className="absolute inset-x-2 -bottom-px h-[3px] rounded-full bg-secondary" />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {sectioned && activeSection === 'complete' && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {SUB_TABS.map((sub) => {
+                const active = sub.id === activeSub;
+                return (
+                  <button
+                    key={sub.id}
+                    onClick={() => setActiveSub(sub.id)}
+                    aria-pressed={active}
+                    className={`rounded-full border px-5 py-2 font-naskh text-sm font-semibold transition-colors ${
+                      active
+                        ? 'bg-secondary/20 border-secondary text-primary'
+                        : 'bg-cream-light border-secondary/40 text-primary hover:bg-secondary/10'
+                    }`}
+                  >
+                    {t({ ar: sub.ar, en: sub.en })}
                   </button>
                 );
               })}

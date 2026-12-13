@@ -9,6 +9,8 @@ export interface LibraryEntry {
   lang?: 'ar' | 'en' | 'ur';
   /** Main section (kids corner, two-level): Animated / Real / Complete video. */
   section?: 'animated' | 'real' | 'complete';
+  /** Complete-video sub-group: animated-drawings videos or kids videos. Defaults to 'animated'. */
+  sub?: 'animated' | 'kids';
   /** Public path to an audio file (e.g. '/audio/foo.mp3') — renders an inline audio player. */
   audio?: string;
 }
@@ -374,9 +376,9 @@ export const libraryData: LibraryItem[] = [
        { t: 'الغفور', meta: 'فيديو', tEn: 'Al-Ghafur', metaEn: 'Video', section: 'real', lang: 'ur', video: '4ceae82068703a87a3408422639dd80f' },
 
 
-      // ── Complete Videos ──
+      // ── Complete Videos ── set sub: 'animated' (الفيديوهات الرسمات المتحركة) or sub: 'kids' (فيديوهات الاطفال)
 
-      { t: 'كامل', meta: 'فيديو', tEn: 'Complete', metaEn: 'Video', section: 'complete', lang: 'ar', video: 'a2bd6344ed08c300a77419067ee1481f' }
+      { t: 'كامل', meta: 'فيديو', tEn: 'Complete', metaEn: 'Video', section: 'complete', sub: 'animated', lang: 'ar', video: 'a2bd6344ed08c300a77419067ee1481f' }
 
     ],
   },
