@@ -13,10 +13,29 @@ interface LibraryDetailViewProps {
   item: LibraryItem;
 }
 
-const SECTION_TABS: { id: 'animated' | 'real' | 'complete'; ar: string; en: string }[] = [
-  { id: 'animated', ar: 'رسوم متحركة', en: 'Animated Videos' },
-  { id: 'real', ar: 'فيديوهات الاطفال', en: 'Kids Videos' },
-  { id: 'complete', ar: 'الفيديو الكامل', en: 'Complete Video' },
+const SECTION_TABS: {
+  id: 'animated' | 'real' | 'complete';
+  ar: string;
+  en: string;
+  icon: string;
+  desc: string;
+  descEn: string;
+}[] = [
+  {
+    id: 'animated', ar: 'رسوم متحركة', en: 'Animated Videos', icon: '✿',
+    desc: 'فيديوهات رسوم متحركة تعرّف الأطفال بأسماء الله الحسنى بأسلوب قصصي محبّب.',
+    descEn: "Animated videos introducing children to Allah's Beautiful Names through gentle stories.",
+  },
+  {
+    id: 'real', ar: 'فيديوهات الاطفال', en: 'Kids Videos', icon: '▷',
+    desc: 'فيديوهات يقدّمها الأطفال عن أسماء الله الحسنى ومعانيها.',
+    descEn: "Videos presented by children about Allah's Beautiful Names and their meanings.",
+  },
+  {
+    id: 'complete', ar: 'الفيديو الكامل', en: 'Complete Video', icon: '▣',
+    desc: 'فيديوهات مدمجة كاملة: ١٠ فيديوهات، ٢٠ فيديو، والأسماء الـ ٩٩.',
+    descEn: 'Full merged videos: 10 videos, 20 videos, and all 99 Names.',
+  },
 ];
 
 // Shown above the language tabs inside "Complete Video".
@@ -43,6 +62,8 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
 
   const [video, setVideo] = useState<{ uid: string; title: string } | null>(null);
   const [activeSection, setActiveSection] = useState<'animated' | 'real' | 'complete'>('animated');
+  // Sectioned pages (kids corner) open on a card per section; picking one shows its videos.
+  const [sectionChosen, setSectionChosen] = useState(false);
   const [activeLang, setActiveLang] = useState<'ar' | 'en' | 'ur'>('ar');
   const [activeSub, setActiveSub] = useState<'animated' | 'kids'>('animated');
   const [activeMerge, setActiveMerge] = useState<'10' | '20' | '99'>('10');
@@ -115,6 +136,60 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
           <h3 className={`${isAr ? 'font-amiri' : 'font-cormorant'} text-2xl text-primary mb-4`}>
             {t({ ar: 'المحتوى', en: 'Contents' })}
           </h3>
+
+          {sectioned && !sectionChosen ? (
+            /* Kids corner landing → one card per section, styled like the library cards */
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {SECTION_TABS.map((sec) => {
+                const count = item.entries.filter((e) => e.section === sec.id).length;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveSection(sec.id);
+                      setSectionChosen(true);
+                    }}
+                    className="group cursor-pointer block w-full text-start bg-cream-light border border-border rounded-[18px] overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_18px_40px_rgba(13,70,52,0.09)]"
+                  >
+                    <div className="h-32 bg-[repeating-linear-gradient(135deg,var(--color-primary)_0_14px,var(--color-primary-accent)_14px_28px)] grid place-items-center relative overflow-hidden">
+                      <span className="text-4xl text-secondary-light transition-transform duration-300 group-hover:scale-110">{sec.icon}</span>
+                      <span className="absolute bottom-2.5 right-3 bg-primary-dark/80 text-secondary font-mono text-[11px] px-2 py-[3px] rounded-md">
+                        {t({ ar: 'فيديو', en: 'Video' })}
+                      </span>
+                      <span className="absolute bottom-2.5 left-3 flex items-center gap-1 bg-primary-dark/80 text-secondary-light font-naskh text-[10px] px-2 py-[3px] rounded-md">
+                        <span aria-hidden>✓</span> {t({ ar: 'موثّق', en: 'Verified' })}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <div className={`text-lg font-bold text-primary group-hover:text-secondary-dark transition-colors duration-200 ${isAr ? 'font-naskh' : 'font-cormorant'}`}>
+                        {t({ ar: sec.ar, en: sec.en })}
+                      </div>
+                      <div className="text-sm text-text-muted leading-[1.7] mt-1.5">{t({ ar: sec.desc, en: sec.descEn })}</div>
+                      <div className="flex justify-between items-center mt-3.5 text-[13px] text-secondary-dark">
+                        <span>
+                          {isAr
+                            ? `${count.toLocaleString('ar-EG')} فيديو`
+                            : `${count} ${count === 1 ? 'video' : 'videos'}`}
+                        </span>
+                        <span className="font-cormorant text-lg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+          <>
+          {sectioned && (
+            <button
+              type="button"
+              onClick={() => setSectionChosen(false)}
+              className="mb-3 inline-flex items-center gap-2 rounded-[10px] border border-secondary/40 bg-cream-light px-3.5 py-1.5 font-naskh text-sm text-secondary-dark hover:bg-secondary/10 transition-colors"
+            >
+              <span aria-hidden>{isAr ? '→' : '←'}</span> {t({ ar: 'أقسام ركن الأطفال', en: "Children's Corner sections" })}
+            </button>
+          )}
 
           {sectioned && (
             <div className="flex flex-wrap gap-1 mb-4 border-b border-border">
@@ -335,6 +410,8 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                 );
               })}
             </div>
+          )}
+          </>
           )}
         </div>
 
