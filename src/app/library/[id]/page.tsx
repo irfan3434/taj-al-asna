@@ -15,7 +15,7 @@ export async function generateMetadata(
   const item = libraryData.find((i) => i.id === id);
   if (!item) return { title: 'التاج الأسنى — Taj Al Asna' };
   return {
-    title: `${item.ar} · ${item.en} | Taj Al Asna`,
+    title: `${item.pageAr ?? item.ar} · ${item.pageEn ?? item.en} | Taj Al Asna`,
     description: item.aboutEn,
     alternates: { canonical: `/library/${id}` },
   };

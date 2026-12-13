@@ -17,6 +17,9 @@ export interface LibraryItem {
   id: string;
   ar: string;
   en: string;
+  /** Optional heading for the detail page; falls back to ar/en. */
+  pageAr?: string;
+  pageEn?: string;
   icon: string;
   kind: string;
   kindEn: string;
@@ -70,12 +73,13 @@ export const libraryData: LibraryItem[] = [
     ],
   },
   {
-    id: 'audio', ar: 'تلاوات وتأمّلات صوتية', en: 'Audio & Reflections', icon: '♪',
+    id: 'audio', ar: 'صوتيات متنوعة', en: 'Assorted Audio', icon: '♪',
+    pageAr: 'سمعيات متنوعة (د. عائض القرني)', pageEn: 'Assorted Audio (Dr. Aidh al-Qarni)',
     kind: 'صوتيات', kindEn: 'Audio', meta: 'مسارات صوتية أصلية', metaEn: 'Genuine tracks', entryIcon: '♪',
-    desc: 'مكتبة صوتية للذكر والتأمّل في أسماء الله الحسنى.',
-    descEn: "An audio library for remembrance and reflection on Allah's Beautiful Names.",
-    about: 'مكتبةٌ صوتية تجمع تلاوات الآيات المتضمّنة للأسماء الحسنى، وتأمّلاتٍ هادئة تعين على الحضور والخشوع. مناسبة للاستماع في كل وقت.',
-    aboutEn: 'An audio library gathering recitations of verses that contain the Beautiful Names, along with calm reflections that aid presence and humility. Suitable for listening at any time.',
+    desc: 'مكتبة صوتيات للذكر والتأمّل (د. عائض القرني)',
+    descEn: 'An audio library for remembrance and reflection (Dr. Aidh al-Qarni)',
+    about: 'مكتبة صوتية تجمع العديد من صوتيات الدكتور عائض القرني، مناسبة للاستماع في كل وقت.',
+    aboutEn: 'An audio library gathering many recordings by Dr. Aidh al-Qarni, suitable for listening at any time.',
     stat1: '١٢٠ مقطعاً', stat1En: '120 tracks', stat2: 'جودة عالية', stat2En: 'High quality', stat3: 'تحميل متاح', stat3En: 'Download available',
     // Audio & Reflections lists tracks live from the R2 bucket (see src/app/api/audio/route.ts).
     r2Audio: true,

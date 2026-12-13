@@ -79,10 +79,10 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                 {t({ ar: item.kind, en: item.kindEn })}
               </span>
               <div className={`${isAr ? 'font-amiri' : 'font-cormorant'} text-[28px] md:text-[38px] text-text-hero leading-[1.2]`}>
-                {t({ ar: item.ar, en: item.en })}
+                {t({ ar: item.pageAr ?? item.ar, en: item.pageEn ?? item.en })}
               </div>
               <div className="font-cormorant text-base tracking-[2px] text-secondary mt-0.5">
-                {isAr ? item.en : item.ar}
+                {isAr ? (item.pageEn ?? item.en) : (item.pageAr ?? item.ar)}
               </div>
             </div>
           </div>
