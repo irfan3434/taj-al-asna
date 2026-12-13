@@ -150,9 +150,9 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                       setActiveSection(sec.id);
                       setSectionChosen(true);
                     }}
-                    className="group cursor-pointer block w-full text-start bg-cream-light border border-border rounded-[18px] overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_18px_40px_rgba(13,70,52,0.09)]"
+                    className="group cursor-pointer flex flex-col h-full w-full text-start bg-cream-light border border-border rounded-[18px] overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_18px_40px_rgba(13,70,52,0.09)]"
                   >
-                    <div className="h-32 bg-[repeating-linear-gradient(135deg,var(--color-primary)_0_14px,var(--color-primary-accent)_14px_28px)] grid place-items-center relative overflow-hidden">
+                    <div className="h-32 shrink-0 w-full bg-[repeating-linear-gradient(135deg,var(--color-primary)_0_14px,var(--color-primary-accent)_14px_28px)] grid place-items-center relative overflow-hidden">
                       <span className="text-4xl text-secondary-light transition-transform duration-300 group-hover:scale-110">{sec.icon}</span>
                       <span className="absolute bottom-2.5 right-3 bg-primary-dark/80 text-secondary font-mono text-[11px] px-2 py-[3px] rounded-md">
                         {t({ ar: 'فيديو', en: 'Video' })}
@@ -161,12 +161,12 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                         <span aria-hidden>✓</span> {t({ ar: 'موثّق', en: 'Verified' })}
                       </span>
                     </div>
-                    <div className="p-5">
+                    <div className="p-5 flex-1 flex flex-col w-full">
                       <div className={`text-lg font-bold text-primary group-hover:text-secondary-dark transition-colors duration-200 ${isAr ? 'font-naskh' : 'font-cormorant'}`}>
                         {t({ ar: sec.ar, en: sec.en })}
                       </div>
                       <div className="text-sm text-text-muted leading-[1.7] mt-1.5">{t({ ar: sec.desc, en: sec.descEn })}</div>
-                      <div className="flex justify-between items-center mt-3.5 text-[13px] text-secondary-dark">
+                      <div className="flex justify-between items-center mt-auto pt-3.5 text-[13px] text-secondary-dark">
                         <span>
                           {isAr
                             ? `${count.toLocaleString('ar-EG')} فيديو`
