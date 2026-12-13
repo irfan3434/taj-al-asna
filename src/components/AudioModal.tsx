@@ -7,6 +7,10 @@ import { audioSrc } from '@/lib/audio';
 export interface Track {
   key: string;
   title: string;
+  /** 'adhkar' = numbered adhkar & duas clips; 'lessons' = lectures. */
+  group?: 'adhkar' | 'lessons';
+  /** Number from the filename (adhkar clips are numbered 1–29). */
+  num?: number;
 }
 
 /** mm:ss (or h:mm:ss for long tracks). */

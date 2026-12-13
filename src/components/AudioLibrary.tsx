@@ -4,12 +4,22 @@ import { useEffect, useState } from 'react';
 import { useLang } from '@/i18n/language';
 import AudioModal, { Track } from './AudioModal';
 
-/** Lists audio tracks live from the R2 bucket (via /api/audio); clicking one opens the player modal. */
+type Group = 'lessons' | 'adhkar';
+
+const GROUP_TABS: { id: Group; ar: string; en: string }[] = [
+  { id: 'lessons', ar: 'دروس متنوعة', en: 'Assorted Lessons' },
+  { id: 'adhkar', ar: 'الأذكار والأدعية', en: 'Adhkar & Duas' },
+];
+
+/** Lists audio tracks live from the R2 bucket (via /api/audio), split into two tabs;
+ *  clicking one opens the player modal. */
 export default function AudioLibrary() {
   const { t } = useLang();
-  const [tracks, setTracks] = useState<Track[] | null>(null);
+  const [allTracks, setTracks] = useState<Track[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [group, setGroup] = useState<Group>('lessons');
+  const tracks = allTracks && allTracks.filter((tr) => (tr.group ?? 'lessons') === group);
 
   useEffect(() => {
     let alive = true;
@@ -38,18 +48,48 @@ export default function AudioLibrary() {
     );
   }
 
+  const tabs = (
+    <div className="flex flex-wrap gap-2 mb-4">
+      {GROUP_TABS.map((tab) => {
+        const active = tab.id === group;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => {
+              setGroup(tab.id);
+              setOpenIndex(null);
+            }}
+            aria-pressed={active}
+            className={`rounded-[10px] border px-4 py-2 font-naskh text-sm font-semibold transition-colors ${
+              active
+                ? 'bg-primary border-primary text-secondary-light'
+                : 'bg-cream-light border-secondary/50 text-secondary-dark hover:bg-secondary/15'
+            }`}
+          >
+            {t({ ar: tab.ar, en: tab.en })}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   if (tracks.length === 0) {
     return (
-      <div className="bg-cream-light border border-dashed border-border rounded-[14px] px-4 py-10 text-center font-naskh text-sm text-text-muted">
-        {failed
-          ? t({ ar: 'تعذّر تحميل قائمة الصوتيات.', en: 'Could not load the audio list.' })
-          : t({ ar: 'لا توجد صوتيات بعد.', en: 'No audio here yet.' })}
+      <div>
+        {!failed && tabs}
+        <div className="bg-cream-light border border-dashed border-border rounded-[14px] px-4 py-10 text-center font-naskh text-sm text-text-muted">
+          {failed
+            ? t({ ar: 'تعذّر تحميل قائمة الصوتيات.', en: 'Could not load the audio list.' })
+            : t({ ar: 'لا توجد صوتيات بعد.', en: 'No audio here yet.' })}
+        </div>
       </div>
     );
   }
 
   return (
     <div>
+      {tabs}
       <div className="mb-4 font-cormorant text-sm text-secondary-dark">
         {tracks.length} {t({ ar: 'مقطعاً', en: 'tracks' })}
       </div>
@@ -64,7 +104,7 @@ export default function AudioLibrary() {
             className="group flex items-center gap-2.5 md:gap-3 bg-cream-light border border-border rounded-[16px] p-3 md:p-3.5 text-start transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary hover:shadow-[0_10px_26px_rgba(13,70,52,0.10)]"
           >
             <div className="shrink-0 w-8 h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-br from-primary to-primary-mid grid place-items-center font-cormorant text-xs font-bold text-secondary-light">
-              {i + 1}
+              {group === 'adhkar' ? (track.num ?? i + 1) : i + 1}
             </div>
             <div
               className="flex-1 min-w-0 truncate text-[13px] md:text-sm font-semibold text-text-body"

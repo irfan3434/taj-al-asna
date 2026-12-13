@@ -24,9 +24,28 @@ function unescapeXml(s: string): string {
  *  "Duas/20- ( صلاة الليل ) …عائض القرني.mp3" → "صلاة الليل". */
 function titleFromKey(key: string): string {
   const name = (key.split('/').pop() || key).replace(/\.mp3$/i, '');
-  const paren = name.match(/\(([^)]+)\)/);
-  const cleaned = (paren ? paren[1] : name).replace(/^\s*\d+\s*[-–—]\s*/, '').trim();
+  // Use "( … )" as the title only when it's text — "(1)" in "النبأ العظيم (1)" is a part number.
+  const paren = name.match(/\(([^)]*[^\s\d)][^)]*)\)/);
+  const cleaned = (paren ? paren[1] : name)
+    .replace(/^\s*\d+\s*[-–—]?\s*/, '') // leading "12- " / "29 "
+    .replace(/۩[^۩]*۩?\s*$/, '') // trailing "۩ د.عائض القرني ۩"
+    .trim();
   return cleaned || name;
+}
+
+/** Adhkar & duas = the numbered clips in Duas/ ("1- ( لا إله إلا الله )" … 29).
+ *  Everything else — incl. the "مفتاح …" series in Duas/ — is a lesson/lecture. */
+function groupFromKey(key: string): 'adhkar' | 'lessons' {
+  const file = key.split('/').pop() || key;
+  // "2 مملكة النمل" is part of the مفتاح series despite its name.
+  const keysSeries = file.includes('مفتاح') || file.includes('مملكة النمل');
+  if (key.startsWith('Duas/') && /^\d/.test(file) && !keysSeries) return 'adhkar';
+  return 'lessons';
+}
+
+function numFromKey(key: string): number | undefined {
+  const m = (key.split('/').pop() || '').match(/^\s*(\d+)/);
+  return m ? Number(m[1]) : undefined;
 }
 
 export async function GET() {
@@ -74,7 +93,7 @@ export async function GET() {
   const tracks = keys
     .filter((k) => /\.mp3$/i.test(k))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((key) => ({ key, title: titleFromKey(key) }));
+    .map((key) => ({ key, title: titleFromKey(key), group: groupFromKey(key), num: numFromKey(key) }));
 
   return Response.json({ tracks });
 }
