@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { LibraryItem } from '@/data/library';
+import { kidsNameRank } from '@/data/namesOrder';
 import { useLang } from '@/i18n/language';
 import { streamConfigured, streamThumbnail } from '@/lib/stream';
 import { audioSrc } from '@/lib/audio';
@@ -72,13 +73,18 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   // The kids corner has two levels of tabs: main section (Animated/Real/Complete) × language.
   const sectioned = item.entries.some((e) => e.section);
   const tabbed = item.entries.some((e) => e.lang);
-  const visibleEntries = item.entries.filter((e) => {
+  const filtered = item.entries.filter((e) => {
     if (sectioned && e.section !== activeSection) return false;
     if (sectioned && activeSection === 'complete' && (e.sub ?? 'animated') !== activeSub) return false;
     if (sectioned && activeSection === 'complete' && (e.merge ?? '10') !== activeMerge) return false;
     if (tabbed && e.lang !== activeLang) return false;
     return true;
   });
+  // Animated + Kids Videos follow the owner's Names order (stable: unlisted titles keep their place at the end).
+  const visibleEntries =
+    sectioned && activeSection !== 'complete'
+      ? [...filtered].sort((a, b) => kidsNameRank(a.t) - kidsNameRank(b.t) || 0)
+      : filtered;
   const firstVideo = configured ? visibleEntries.find((e) => e.video) : undefined;
   // Video collections (series, kids) render as a thumbnail grid; text sections stay a list.
   const isVideoCollection = item.entries.some((e) => e.video !== undefined);
