@@ -7,9 +7,9 @@ import { audioSrc } from '@/lib/audio';
 export interface Track {
   key: string;
   title: string;
-  /** 'adhkar' = numbered adhkar & duas clips; 'lessons' = lectures. */
-  group?: 'adhkar' | 'lessons';
-  /** Number from the filename (adhkar clips are numbered 1–29). */
+  /** Tabs the track belongs to: lessons, naba, sira, miracles, keys, qissa. */
+  groups?: string[];
+  /** Part number within its series. */
   num?: number;
 }
 

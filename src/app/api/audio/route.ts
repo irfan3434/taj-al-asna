@@ -20,10 +20,20 @@ function unescapeXml(s: string): string {
     .replace(/&amp;/g, '&');
 }
 
+const fileOf = (key: string) => (key.split('/').pop() || key).replace(/\.mp3$/i, '');
+
+const SIRA = /^\s*برنامج السيرة المحمدية[^\d]*(\d+)\s*/; // "برنامج السيرة المحمدية للشيخ د عائض القرني 7رحمته…"
+const QISSA = /^\s*قصة\s*الرسالة\s*\.*\s*/; // "قصة الرسالة...الهجرة" / "قصةالرسالة...مولد الهدى"
+const NABA = /^\s*النب[أا] العظيم/;
+// "مفتاح …" series in Duas/ ("2 مملكة النمل" belongs to it despite its name).
+const isKeys = (file: string) => /مفتاح|مفاتيح|مملكة النمل/.test(file);
+
 /** Derive a readable title from an object key, e.g.
  *  "Duas/20- ( صلاة الليل ) …عائض القرني.mp3" → "صلاة الليل". */
 function titleFromKey(key: string): string {
-  const name = (key.split('/').pop() || key).replace(/\.mp3$/i, '');
+  const name = fileOf(key);
+  if (SIRA.test(name)) return name.replace(SIRA, '').trim() || name;
+  if (QISSA.test(name)) return name.replace(QISSA, '').trim() || name;
   // Use "( … )" as the title only when it's text — "(1)" in "النبأ العظيم (1)" is a part number.
   const paren = name.match(/\(([^)]*[^\s\d)][^)]*)\)/);
   const cleaned = (paren ? paren[1] : name)
@@ -33,18 +43,41 @@ function titleFromKey(key: string): string {
   return cleaned || name;
 }
 
-/** Adhkar & duas = the numbered clips in Duas/ ("1- ( لا إله إلا الله )" … 29).
- *  Everything else — incl. the "مفتاح …" series in Duas/ — is a lesson/lecture. */
-function groupFromKey(key: string): 'adhkar' | 'lessons' {
-  const file = key.split('/').pop() || key;
-  // "2 مملكة النمل" is part of the مفتاح series despite its name.
-  const keysSeries = file.includes('مفتاح') || file.includes('مملكة النمل');
-  if (key.startsWith('Duas/') && /^\d/.test(file) && !keysSeries) return 'adhkar';
-  return 'lessons';
+/** قصص الرسالة in the order the events happened (unlisted titles go last). */
+const QISSA_ORDER = [
+  'مولد الهدى', 'عرس النبوة', 'قم فأنذر', 'رحلة الطائف', 'الأسراء والمعراج', 'الهجرة',
+  'غزوة بدر', 'غزوة الأحزاب', 'صلح الحديبية', 'غزوة مؤتة', 'فتح مكة', 'غزوة حنين',
+  'موقعة تبوك', 'عام الوفود', 'وفاة الرسول', 'المعجزات',
+];
+function qissaRank(key: string): number {
+  const title = titleFromKey(key);
+  const i = QISSA_ORDER.findIndex((t) => title.startsWith(t));
+  return i < 0 ? QISSA_ORDER.length : i;
 }
 
+export type Group = 'lessons' | 'naba' | 'sira' | 'miracles' | 'keys' | 'qissa';
+
+/** Tabs a track belongs to. A track can sit in two (e.g. "قصة الرسالة...المعجزات" is in
+ *  both قصص الرسالة and المعجزات); anything in no series is a lesson. */
+function groupsFromKey(key: string): Group[] {
+  const file = fileOf(key);
+  const g: Group[] = [];
+  if (NABA.test(file)) g.push('naba');
+  if (SIRA.test(file)) g.push('sira');
+  if (/معجز/.test(file)) g.push('miracles');
+  if (key.startsWith('Duas/') && isKeys(file)) g.push('keys');
+  if (QISSA.test(file)) g.push('qissa');
+  return g.length ? g : ['lessons'];
+}
+
+/** Part number within its series. */
 function numFromKey(key: string): number | undefined {
-  const m = (key.split('/').pop() || '').match(/^\s*(\d+)/);
+  const file = fileOf(key);
+  const m = NABA.test(file)
+    ? file.match(/\((\d+)\)/)
+    : SIRA.test(file)
+      ? file.match(SIRA)
+      : file.match(/^\s*(\d+)/);
   return m ? Number(m[1]) : undefined;
 }
 
@@ -90,10 +123,16 @@ export async function GET() {
     });
   }
 
-  const tracks = keys
+  const sorted = keys
     .filter((k) => /\.mp3$/i.test(k))
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((key) => ({ key, title: titleFromKey(key), group: groupFromKey(key), num: numFromKey(key) }));
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  // Re-order the قصص الرسالة files chronologically, in the slots they already occupy.
+  const isQissa = (k: string) => QISSA.test(fileOf(k));
+  const qissa = sorted.filter(isQissa).sort((a, b) => qissaRank(a) - qissaRank(b));
+  let qi = 0;
+  const tracks = sorted
+    .map((k) => (isQissa(k) ? qissa[qi++] : k))
+    .map((key) => ({ key, title: titleFromKey(key), groups: groupsFromKey(key), num: numFromKey(key) }));
 
   return Response.json({ tracks });
 }
