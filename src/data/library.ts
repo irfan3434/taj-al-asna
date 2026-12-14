@@ -246,7 +246,7 @@ export const libraryData: LibraryItem[] = [
 
       // ── Real Videos ──
 
-      { t: 'اسم الله القوي', meta: 'فيديو', tEn: 'Name of Allah Al-Qawi', metaEn: 'Video', section: 'real', lang: 'ar', video: '2d4760cbcd6c3e3cc93566300688a0a7' },
+      { t: 'القوي', meta: 'فيديو', tEn: 'Al-Qawi', metaEn: 'Video', section: 'real', lang: 'ar', video: '2d4760cbcd6c3e3cc93566300688a0a7' },
       { t: 'الاخر', meta: 'فيديو', tEn: 'Al-Akhir', metaEn: 'Video', section: 'real', lang: 'ar', video: '7b9d566b1121345b77343d42044bde3a' },
       { t: 'الاول', meta: 'فيديو', tEn: 'Al-Awwal', metaEn: 'Video', section: 'real', lang: 'ar', video: 'dd977c0dc253aee20e9cd794ab9a5a52' },
       { t: 'البارئ', meta: 'فيديو', tEn: 'Al-Baari', metaEn: 'Video', section: 'real', lang: 'ar', video: '6f76377a942ca2c4e0d87166d7d0e387' },
@@ -304,7 +304,7 @@ export const libraryData: LibraryItem[] = [
       { t: 'القدوس', meta: 'فيديو', tEn: 'Al-Qaddus', metaEn: 'Video', section: 'real', lang: 'ar', video: 'cec71fd026930b97564263ada67ae0b3' },
       { t: 'القريب', meta: 'فيديو', tEn: 'Al-Qareeb', metaEn: 'Video', section: 'real', lang: 'ar', video: '23c21cb9d7f83e861b8ad0486682dd8d' },
       { t: 'القهار', meta: 'فيديو', tEn: 'Al-Qahhaar', metaEn: 'Video', section: 'real', lang: 'ar', video: '69e8ed456b3c323cdf166c704d1fb2a6' },
-      { t: 'القوي', meta: 'فيديو', tEn: 'Al-Qawi', metaEn: 'Video', section: 'real', lang: 'ar', video: 'b696bb1d5d6f75cca3be0215f20ca902' },
+      // Duplicate «القوي» removed (video b696bb1d5d6f75cca3be0215f20ca902); kept the one at the top.
       { t: 'القيوم', meta: 'فيديو', tEn: 'Al-Qayyum', metaEn: 'Video', section: 'real', lang: 'ar', video: '9c4f1fc55f7650dc3bff061c8e09ce6a' },
       { t: 'الكافي', meta: 'فيديو', tEn: 'Al-Kaafee', metaEn: 'Video', section: 'real', lang: 'ar', video: 'c93de278f4315b0bc1ee2147ec3d6eff' },
       { t: 'الكبير', meta: 'فيديو', tEn: 'Al-Kabeer', metaEn: 'Video', section: 'real', lang: 'ar', video: '2a15642af9928051c90e4779bdaa6315' },
