@@ -4,13 +4,12 @@ import { useEffect, useState } from 'react';
 import { useLang } from '@/i18n/language';
 import AudioModal, { Track } from './AudioModal';
 
-type Group = 'lessons' | 'naba' | 'sira' | 'miracles' | 'keys' | 'qissa';
+type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa';
 
 const GROUP_TABS: { id: Group; ar: string; en: string }[] = [
   { id: 'lessons', ar: 'دروس متنوعة', en: 'Assorted Lessons' },
   { id: 'naba', ar: 'النبأ العظيم', en: 'The Great News' },
   { id: 'sira', ar: 'برنامج السيرة المحمدية', en: 'The Prophetic Biography' },
-  { id: 'miracles', ar: 'المعجزات', en: 'Miracles' },
   { id: 'keys', ar: 'المفاتيح', en: 'The Keys' },
   { id: 'qissa', ar: 'قصص الرسالة', en: 'Stories of the Message' },
 ];

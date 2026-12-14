@@ -7,7 +7,7 @@ import { audioSrc } from '@/lib/audio';
 export interface Track {
   key: string;
   title: string;
-  /** Tabs the track belongs to: lessons, naba, sira, miracles, keys, qissa. */
+  /** Tabs the track belongs to: lessons, naba, sira, keys, qissa. */
   groups?: string[];
   /** Part number within its series. */
   num?: number;

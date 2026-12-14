@@ -55,16 +55,17 @@ function qissaRank(key: string): number {
   return i < 0 ? QISSA_ORDER.length : i;
 }
 
-export type Group = 'lessons' | 'naba' | 'sira' | 'miracles' | 'keys' | 'qissa';
+export type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa';
 
 /** Tabs a track belongs to. A track can sit in two (e.g. "قصة الرسالة...المعجزات" is in
- *  both قصص الرسالة and المعجزات); anything in no series is a lesson. */
+ *  both قصص الرسالة and دروس متنوعة); anything in no series is a lesson. */
 function groupsFromKey(key: string): Group[] {
   const file = fileOf(key);
   const g: Group[] = [];
   if (NABA.test(file)) g.push('naba');
   if (SIRA.test(file)) g.push('sira');
-  if (/معجز/.test(file)) g.push('miracles');
+  // Miracles recordings also appear in دروس متنوعة (the separate المعجزات tab was dropped).
+  if (/معجز/.test(file)) g.push('lessons');
   if (key.startsWith('Duas/') && isKeys(file)) g.push('keys');
   if (QISSA.test(file)) g.push('qissa');
   return g.length ? g : ['lessons'];
