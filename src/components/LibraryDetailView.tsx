@@ -58,16 +58,35 @@ const LANG_TABS: { id: 'ar' | 'en' | 'ur'; ar: string; en: string }[] = [
   { id: 'ur', ar: 'اردو', en: 'Urdu' },
 ];
 
+type NavState = {
+  section: 'animated' | 'real' | 'complete';
+  chosen: boolean;
+  lang: 'ar' | 'en' | 'ur';
+  sub: 'animated' | 'kids';
+  merge: '10' | '20' | '99';
+};
+const START_NAV: NavState = { section: 'animated', chosen: false, lang: 'ar', sub: 'animated', merge: '10' };
+
 export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   const { t, isAr } = useLang();
 
   const [video, setVideo] = useState<{ uid: string; title: string } | null>(null);
-  const [activeSection, setActiveSection] = useState<'animated' | 'real' | 'complete'>('animated');
   // Sectioned pages (kids corner) open on a card per section; picking one shows its videos.
-  const [sectionChosen, setSectionChosen] = useState(false);
-  const [activeLang, setActiveLang] = useState<'ar' | 'en' | 'ur'>('ar');
-  const [activeSub, setActiveSub] = useState<'animated' | 'kids'>('animated');
-  const [activeMerge, setActiveMerge] = useState<'10' | '20' | '99'>('10');
+  // Every choice (section, sub-type, language, merge) is one step; "رجوع" undoes the last one.
+  const [nav, setNav] = useState<NavState>(START_NAV);
+  const [navHistory, setNavHistory] = useState<NavState[]>([]);
+  const { section: activeSection, chosen: sectionChosen, lang: activeLang, sub: activeSub, merge: activeMerge } = nav;
+  const go = (patch: Partial<NavState>) => {
+    const next = { ...nav, ...patch };
+    if (JSON.stringify(next) === JSON.stringify(nav)) return;
+    setNavHistory((h) => [...h, nav]);
+    setNav(next);
+  };
+  const goBack = () => {
+    const prev = navHistory[navHistory.length - 1];
+    setNavHistory((h) => h.slice(0, -1));
+    setNav(prev ?? { ...nav, chosen: false });
+  };
   const configured = streamConfigured();
 
   // The kids corner has two levels of tabs: main section (Animated/Real/Complete) × language.
@@ -152,10 +171,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                   <button
                     key={sec.id}
                     type="button"
-                    onClick={() => {
-                      setActiveSection(sec.id);
-                      setSectionChosen(true);
-                    }}
+                    onClick={() => go({ section: sec.id, chosen: true })}
                     className="group cursor-pointer flex flex-col h-full w-full text-start bg-cream-light border border-border rounded-[18px] overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_18px_40px_rgba(13,70,52,0.09)]"
                   >
                     <div className="h-32 shrink-0 w-full bg-[repeating-linear-gradient(135deg,var(--color-primary)_0_14px,var(--color-primary-accent)_14px_28px)] grid place-items-center relative overflow-hidden">
@@ -190,10 +206,10 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
           {sectioned && (
             <button
               type="button"
-              onClick={() => setSectionChosen(false)}
+              onClick={goBack}
               className="mb-3 inline-flex items-center gap-2 rounded-[10px] border border-secondary/40 bg-cream-light px-3.5 py-1.5 font-naskh text-sm text-secondary-dark hover:bg-secondary/10 transition-colors"
             >
-              <span aria-hidden>{isAr ? '→' : '←'}</span> {t({ ar: 'أقسام ركن الأطفال', en: "Children's Corner sections" })}
+              <span aria-hidden className="text-base leading-none">{isAr ? '→' : '←'}</span> {t({ ar: 'رجوع', en: 'Back' })}
             </button>
           )}
 
@@ -217,7 +233,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                 return (
                   <button
                     key={sub.id}
-                    onClick={() => setActiveSub(sub.id)}
+                    onClick={() => go({ sub: sub.id })}
                     aria-pressed={active}
                     className={`rounded-full border px-5 py-2 font-naskh text-sm font-semibold transition-colors ${
                       active
@@ -239,7 +255,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                 return (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveLang(tab.id)}
+                    onClick={() => go({ lang: tab.id })}
                     className={`rounded-full px-5 py-2 font-naskh text-sm font-semibold transition-colors ${
                       active ? 'bg-primary text-secondary-light' : 'bg-cream-warm text-primary hover:bg-secondary/15'
                     }`}
@@ -258,7 +274,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                 return (
                   <button
                     key={m.id}
-                    onClick={() => setActiveMerge(m.id)}
+                    onClick={() => go({ merge: m.id })}
                     aria-pressed={active}
                     className={`rounded-full border px-5 py-2 font-naskh text-sm font-semibold transition-colors ${
                       active
