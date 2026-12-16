@@ -47,8 +47,14 @@ const isKeys = (file: string) => /مفتاح|مفاتيح|مملكة النمل/
 
 /** Derive a readable title from an object key, e.g.
  *  "Duas/20- ( صلاة الليل ) …عائض القرني.mp3" → "صلاة الليل". */
+/** Arabic titles for files whose names are in English. */
+const ARABIC_TITLES: Record<string, string> = {
+  'Introduction-tajalasna': 'مقدمة التاج الأسنى',
+};
+
 function titleFromKey(key: string): string {
   const name = fileOf(key);
+  if (ARABIC_TITLES[name]) return ARABIC_TITLES[name];
   if (SIRA.test(name)) return name.replace(SIRA, '').trim() || name;
   if (QISSA.test(name)) return name.replace(QISSA, '').trim() || name;
   if (MAWAZIN.test(name)) return `الحلقة ${mawazinOrdinal(name)}`;
