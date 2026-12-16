@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLang } from '@/i18n/language';
 import AudioModal, { Track } from './AudioModal';
 
-type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa' | 'ghad';
+type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa' | 'ghad' | 'mawazin';
 
 const GROUP_TABS: { id: Group; ar: string; en: string }[] = [
   { id: 'lessons', ar: 'دروس متنوعة', en: 'Assorted Lessons' },
@@ -13,10 +13,11 @@ const GROUP_TABS: { id: Group; ar: string; en: string }[] = [
   { id: 'keys', ar: 'المفاتيح', en: 'The Keys' },
   { id: 'qissa', ar: 'قصص الرسالة', en: 'Stories of the Message' },
   { id: 'ghad', ar: 'غداً أجمل', en: 'A Better Tomorrow' },
+  { id: 'mawazin', ar: 'برنامج موازين', en: 'Mawazin Programme' },
 ];
 
 /** Series whose files carry their own part number. */
-const NUMBERED: Group[] = ['naba', 'sira', 'keys', 'ghad'];
+const NUMBERED: Group[] = ['naba', 'sira', 'keys', 'ghad', 'mawazin'];
 
 /** Lists audio tracks live from the R2 bucket (via /api/audio), split into tabs by series;
  *  clicking one opens the player modal. */
