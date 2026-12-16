@@ -25,6 +25,8 @@ const fileOf = (key: string) => (key.split('/').pop() || key).replace(/\.mp3$/i,
 const SIRA = /^\s*برنامج السيرة المحمدية[^\d]*(\d+)\s*/; // "برنامج السيرة المحمدية للشيخ د عائض القرني 7رحمته…"
 const QISSA = /^\s*قصة\s*الرسالة\s*\.*\s*/; // "قصة الرسالة...الهجرة" / "قصةالرسالة...مولد الهدى"
 const NABA = /^\s*النب[أا] العظيم/;
+// "غداً أجمل 1 (لاتحزن إن الله معنا) …" / "غدا اجمل - 12 الصبر الجميل - د. عائض القرني"
+const GHAD = /^\s*غد[اً]+\s*[اأ]جمل\s*-?\s*(\d+)\s*/;
 // "مفتاح …" series in Duas/ ("2 مملكة النمل" belongs to it despite its name).
 const isKeys = (file: string) => /مفتاح|مفاتيح|مملكة النمل/.test(file);
 
@@ -34,6 +36,11 @@ function titleFromKey(key: string): string {
   const name = fileOf(key);
   if (SIRA.test(name)) return name.replace(SIRA, '').trim() || name;
   if (QISSA.test(name)) return name.replace(QISSA, '').trim() || name;
+  if (GHAD.test(name)) {
+    const rest = name.replace(GHAD, '');
+    const p = rest.match(/\(([^)]+)\)/);
+    return (p ? p[1] : rest.replace(/\s*-?\s*د\.?\s*عائض القرني\s*$/, '')).trim() || name;
+  }
   // Use "( … )" as the title only when it's text — "(1)" in "النبأ العظيم (1)" is a part number.
   const paren = name.match(/\(([^)]*[^\s\d)][^)]*)\)/);
   const cleaned = (paren ? paren[1] : name)
@@ -55,7 +62,7 @@ function qissaRank(key: string): number {
   return i < 0 ? QISSA_ORDER.length : i;
 }
 
-export type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa';
+export type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa' | 'ghad';
 
 /** Tabs a track belongs to. A track can sit in two (e.g. "قصة الرسالة...المعجزات" is in
  *  both قصص الرسالة and دروس متنوعة); anything in no series is a lesson. */
@@ -68,6 +75,7 @@ function groupsFromKey(key: string): Group[] {
   if (/معجز/.test(file)) g.push('lessons');
   if (key.startsWith('Duas/') && isKeys(file)) g.push('keys');
   if (QISSA.test(file)) g.push('qissa');
+  if (GHAD.test(file)) g.push('ghad');
   return g.length ? g : ['lessons'];
 }
 
@@ -78,7 +86,9 @@ function numFromKey(key: string): number | undefined {
     ? file.match(/\((\d+)\)/)
     : SIRA.test(file)
       ? file.match(SIRA)
-      : file.match(/^\s*(\d+)/);
+      : GHAD.test(file)
+        ? file.match(GHAD)
+        : file.match(/^\s*(\d+)/);
   return m ? Number(m[1]) : undefined;
 }
 
@@ -131,8 +141,12 @@ export async function GET() {
   const isQissa = (k: string) => QISSA.test(fileOf(k));
   const qissa = sorted.filter(isQissa).sort((a, b) => qissaRank(a) - qissaRank(b));
   let qi = 0;
+  // غداً أجمل file names are spelled two ways, so order that series by part number.
+  const isGhad = (k: string) => GHAD.test(fileOf(k));
+  const ghad = sorted.filter(isGhad).sort((a, b) => (numFromKey(a) ?? 0) - (numFromKey(b) ?? 0));
+  let gi = 0;
   const tracks = sorted
-    .map((k) => (isQissa(k) ? qissa[qi++] : k))
+    .map((k) => (isQissa(k) ? qissa[qi++] : isGhad(k) ? ghad[gi++] : k))
     .map((key) => ({ key, title: titleFromKey(key), groups: groupsFromKey(key), num: numFromKey(key) }));
 
   return Response.json({ tracks });
