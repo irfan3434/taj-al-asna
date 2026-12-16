@@ -78,7 +78,7 @@ function qissaRank(key: string): number {
   return i < 0 ? QISSA_ORDER.length : i;
 }
 
-export type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa' | 'ghad' | 'mawazin';
+export type Group = 'lessons' | 'naba' | 'sira' | 'keys' | 'qissa' | 'ghad' | 'mawazin' | 'bunud';
 
 /** Tabs a track belongs to. A track can sit in two (e.g. "قصة الرسالة...المعجزات" is in
  *  both قصص الرسالة and دروس متنوعة); anything in no series is a lesson. */
@@ -93,6 +93,8 @@ function groupsFromKey(key: string): Group[] {
   if (QISSA.test(file)) g.push('qissa');
   if (GHAD.test(file)) g.push('ghad');
   if (MAWAZIN.test(file)) g.push('mawazin');
+  // بنود السعادة parts also stay in غداً أجمل, whose episodes 26–29 they are.
+  if (/بنود السعادة/.test(file)) g.push('bunud');
   return g.length ? g : ['lessons'];
 }
 
