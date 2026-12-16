@@ -638,7 +638,22 @@ export const libraryData: LibraryItem[] = [
       // ── Complete Videos ── set sub: 'animated' (الفيديوهات الرسمات المتحركة) or sub: 'kids' (فيديوهات الاطفال)
       //    and merge: '10' (مدمج ١٠ فيديوهات) | '20' (مدمج ٢٠ فيديو) | '99' (مدمج الـ ٩٩ اسماً)
 
-      { t: 'كامل', meta: 'فيديو', tEn: 'Complete', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: 'a2bd6344ed08c300a77419067ee1481f' }
+      { t: 'الله - الجبار', meta: 'فيديو', tEn: 'Allah - Al-Jabbar', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '1fe5973fd6aecac9e2198d08ff74f5f5' },
+      { t: 'المتكبر - العليم', meta: 'فيديو', tEn: 'Al-Mutakabbir - Al-Alim', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '5ef054517131dfd2d1ecc1600ccb0915' },
+      { t: 'القابض - العدل', meta: 'فيديو', tEn: 'Al-Qabid - Al-Adl', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: 'a31ac48730b6de3288793c1c98c22d1f' },
+      { t: 'اللطيف - المقيت', meta: 'فيديو', tEn: 'Al-Latif - Al-Muqit', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '0c2e043f44e69de286401243c5f79c15' },
+      { t: 'الحسيب - الباعث', meta: 'فيديو', tEn: 'Al-Hasib - Al-Baith', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '911d89d25cf6039e2a0b3a3f141f9b0e' },
+      { t: 'الشهيد - المعيد', meta: 'فيديو', tEn: 'Ash-Shahid - Al-Muid', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '1f97ece3482eb243eb789d4a9d5985de' },
+      { t: 'المحيي - القادر', meta: 'فيديو', tEn: 'Al-Muhyi - Al-Qadir', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: 'da8804bee3f8aeea5407e412cd07fede' },
+      { t: 'المقتدر - البر', meta: 'فيديو', tEn: 'Al-Muqtadir - Al-Barr', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: 'fb09006e13a1f06c16b216671f4a6eba' },
+      { t: 'التواب - الضار', meta: 'فيديو', tEn: 'At-Tawwab - Ad-Darr', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '6a75113e0cb30fc854b52baf1b2ae967' },
+      { t: 'النافع - ذو الجلال والإكرام', meta: 'فيديو', tEn: 'An-Nafi - Dhul-Jalal wal-Ikram', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '10', lang: 'ar', video: '631b491ac8285755a05d4ef5d95490b4' },
+      { t: 'الله - العليم', meta: 'فيديو', tEn: 'Allah - Al-Alim', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '20', lang: 'ar', video: 'bb4358dfc0385655ee3879e16714382e' },
+      { t: 'القابض - المقيت', meta: 'فيديو', tEn: 'Al-Qabid - Al-Muqit', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '20', lang: 'ar', video: '4334ae528e712af92fff51fec2efae42' },
+      { t: 'الحسيب - المعيد', meta: 'فيديو', tEn: 'Al-Hasib - Al-Muid', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '20', lang: 'ar', video: 'd2cab20d8e315b9cc8be4feefc5ddcb2' },
+      { t: 'المحيي - البر', meta: 'فيديو', tEn: 'Al-Muhyi - Al-Barr', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '20', lang: 'ar', video: 'e407b86e9702bd2573525aa69ca0a92a' },
+      { t: 'التواب - ذو الجلال والإكرام', meta: 'فيديو', tEn: 'At-Tawwab - Dhul-Jalal wal-Ikram', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '20', lang: 'ar', video: 'd5362ef7f73be389695954e5f4424842' },
+      { t: 'أسماء الله الحسنى كاملة', meta: 'فيديو', tEn: 'All 99 Names', metaEn: 'Video', section: 'complete', sub: 'animated', merge: '99', lang: 'ar', video: 'a632555b64a724723b5654ae0212be1d' },
 
     ],
   },
