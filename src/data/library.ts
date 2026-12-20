@@ -44,10 +44,10 @@ export interface LibraryItem {
 
 export const libraryData: LibraryItem[] = [
   {
-    id: 'series', ar: 'سلسلة شرح الأسماء الحسنى', en: 'The Beautiful Names Series', icon: '▷',
+    id: 'series', ar: 'مقاطع مرئية قصيرة', en: 'Short Video Clips', icon: '▷',
     kind: 'فيديو', kindEn: 'Video', meta: '٩٩ حلقة', metaEn: '99 episodes', entryIcon: '▷',
-    desc: 'دروس مرئية تشرح معاني الأسماء وأثرها في حياة المسلم.',
-    descEn: "Video lessons explaining the meanings of the Names and their impact on a Muslim's life.",
+    desc: 'دروس ومقاطع مرئية وشروحات لها أثر في حياة المسلم.',
+    descEn: "Video lessons, clips and explanations that make a difference in a Muslim's life.",
     about: 'سلسلة تعليمية مرئية تتناول كل اسمٍ من أسماء الله الحسنى بالشرح والتدبّر، وتربط المعنى بحياة المسلم اليومية. مقدّمة من نخبةٍ من العلماء والمتخصصين، ومدقّقة شرعياً قبل النشر.',
     aboutEn: "An educational video series covering each of Allah's Beautiful Names with explanation and reflection, connecting meaning to daily Muslim life. Presented by a select group of scholars and specialists, and religiously verified before publishing.",
     stat1: '٩٩ حلقة', stat1En: '99 episodes', stat2: '١٠+ لغات', stat2En: '10+ languages', stat3: 'محدّثة أسبوعياً', stat3En: 'Updated weekly',
