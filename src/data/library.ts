@@ -7,14 +7,24 @@ export interface LibraryEntry {
   video?: string;
   /** Video language — groups the entry into the Arabic / English / Urdu tabs (kids corner). */
   lang?: 'ar' | 'en' | 'ur';
-  /** Main section (kids corner, two-level): Animated / Real / Complete video. */
-  section?: 'animated' | 'real' | 'complete';
+  /** Main section: the kids corner's Animated / Real / Complete, or the id of one of the item's own `sections`. */
+  section?: string;
   /** Complete-video sub-group: animated-drawings videos or kids videos. Defaults to 'animated'. */
   sub?: 'animated' | 'kids';
   /** Complete-video compilation size: 10 videos, 20 videos, or all 99 Names. Defaults to '10'. */
   merge?: '10' | '20' | '99';
   /** Public path to an audio file (e.g. '/audio/foo.mp3') — renders an inline audio player. */
   audio?: string;
+}
+
+/** A section card inside a library item (its videos are the entries whose `section` is this id). */
+export interface LibrarySection {
+  id: string;
+  ar: string;
+  en: string;
+  icon: string;
+  desc: string;
+  descEn: string;
 }
 
 export interface LibraryItem {
@@ -38,6 +48,8 @@ export interface LibraryItem {
   stat2: string; stat2En: string;
   stat3: string; stat3En: string;
   entries: LibraryEntry[];
+  /** Own section cards; when set, the page opens on these instead of listing entries directly. */
+  sections?: LibrarySection[];
   /** When true, this section lists audio tracks live from R2 (via /api/audio) instead of `entries`. */
   r2Audio?: boolean;
 }
@@ -45,19 +57,24 @@ export interface LibraryItem {
 export const libraryData: LibraryItem[] = [
   {
     id: 'series', ar: 'مقاطع مرئية قصيرة', en: 'Short Video Clips', icon: '▷',
-    kind: 'فيديو', kindEn: 'Video', meta: '٩٩ حلقة', metaEn: '99 episodes', entryIcon: '▷',
+    kind: 'فيديو', kindEn: 'Video', meta: '٤ أقسام', metaEn: '4 sections', entryIcon: '▷',
     desc: 'دروس ومقاطع مرئية وشروحات لها أثر في حياة المسلم.',
     descEn: "Video lessons, clips and explanations that make a difference in a Muslim's life.",
     about: 'سلسلة تعليمية مرئية تتناول كل اسمٍ من أسماء الله الحسنى بالشرح والتدبّر، وتربط المعنى بحياة المسلم اليومية. مقدّمة من نخبةٍ من العلماء والمتخصصين، ومدقّقة شرعياً قبل النشر.',
     aboutEn: "An educational video series covering each of Allah's Beautiful Names with explanation and reflection, connecting meaning to daily Muslim life. Presented by a select group of scholars and specialists, and religiously verified before publishing.",
-    stat1: '٩٩ حلقة', stat1En: '99 episodes', stat2: '١٠+ لغات', stat2En: '10+ languages', stat3: 'محدّثة أسبوعياً', stat3En: 'Updated weekly',
-    // 👇 Beautiful Names Series — paste each episode's Cloudflare Stream UID into `video`.
+    stat1: '٤ أقسام', stat1En: '4 sections', stat2: '١٠+ لغات', stat2En: '10+ languages', stat3: 'محدّثة أسبوعياً', stat3En: 'Updated weekly',
+    sections: [
+      { id: 'ishraqat', ar: 'الإشراقيات', en: 'Al-Ishraqiyyat', icon: '☀',
+        desc: 'مقاطع مرئية قصيرة من «الإشراقيات».', descEn: 'Short video clips from Al-Ishraqiyyat.' },
+      { id: 'mulham', ar: 'الملهم في القرآن الكريم', en: 'Al-Mulham in the Noble Quran', icon: '۞',
+        desc: 'مقاطع مرئية قصيرة من «الملهم في القرآن الكريم».', descEn: 'Short video clips from Al-Mulham in the Noble Quran.' },
+      { id: 'bisharat', ar: 'بشارات د. عائض القرني', en: 'Glad Tidings — Dr. Aaidh Al-Qarni', icon: '✦',
+        desc: 'بشارات مرئية قصيرة يقدّمها الدكتور عائض القرني.', descEn: 'Short glad-tidings videos presented by Dr. Aaidh Al-Qarni.' },
+      { id: 'salat', ar: 'فضل الصلاة على النبي ﷺ', en: 'The Virtue of Sending Blessings upon the Prophet ﷺ', icon: '❁',
+        desc: 'مقاطع مرئية قصيرة في فضل الصلاة على النبي ﷺ.', descEn: 'Short video clips on the virtue of sending blessings upon the Prophet ﷺ.' },
+    ],
+    // 👇 Short video clips — one line per clip, with section: 'ishraqat' | 'mulham' | 'bisharat' | 'salat'.
     entries: [
-      { t: 'الحلقة ١ — الرحمن الرحيم', meta: '١٤:٢٠', tEn: 'Episode 1 — Ar-Rahman, Ar-Raheem', metaEn: '14:20', video: '' },
-      { t: 'الحلقة ٢ — الملك القدوس السلام', meta: '١٢:٤٥', tEn: 'Episode 2 — Al-Malik, Al-Quddus, As-Salam', metaEn: '12:45', video: '' },
-      { t: 'الحلقة ٣ — العزيز الجبار المتكبر', meta: '١٥:١٠', tEn: 'Episode 3 — Al-Aziz, Al-Jabbar, Al-Mutakabbir', metaEn: '15:10', video: '' },
-      { t: 'الحلقة ٤ — الخالق البارئ المصوّر', meta: '١٦:٣٠', tEn: 'Episode 4 — Al-Khaliq, Al-Bari, Al-Musawwir', metaEn: '16:30', video: '' },
-      { t: 'الحلقة ٥ — الغفّار الغفور التوّاب', meta: '١٣:٠٥', tEn: 'Episode 5 — Al-Ghaffar, Al-Ghafur, At-Tawwab', metaEn: '13:05', video: '' },
     ],
   },
   {

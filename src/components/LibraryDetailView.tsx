@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { LibraryItem } from '@/data/library';
+import { LibraryItem, LibrarySection } from '@/data/library';
 import { kidsNameRank } from '@/data/namesOrder';
 import { useLang } from '@/i18n/language';
 import { streamConfigured, streamThumbnail } from '@/lib/stream';
@@ -14,14 +14,8 @@ interface LibraryDetailViewProps {
   item: LibraryItem;
 }
 
-const SECTION_TABS: {
-  id: 'animated' | 'real' | 'complete';
-  ar: string;
-  en: string;
-  icon: string;
-  desc: string;
-  descEn: string;
-}[] = [
+// The kids corner's sections (used when an item doesn't define its own `sections`).
+const SECTION_TABS: LibrarySection[] = [
   {
     id: 'animated', ar: 'رسوم متحركة', en: 'Animated Videos', icon: '✿',
     desc: 'فيديوهات رسوم متحركة تعرّف الأطفال بأسماء الله الحسنى بأسلوب قصصي محبّب.',
@@ -59,7 +53,7 @@ const LANG_TABS: { id: 'ar' | 'en' | 'ur'; ar: string; en: string }[] = [
 ];
 
 type NavState = {
-  section: 'animated' | 'real' | 'complete';
+  section: string;
   chosen: boolean;
   lang: 'ar' | 'en' | 'ur';
   sub: 'animated' | 'kids';
@@ -89,8 +83,10 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   };
   const configured = streamConfigured();
 
-  // The kids corner has two levels of tabs: main section (Animated/Real/Complete) × language.
-  const sectioned = item.entries.some((e) => e.section);
+  // Sectioned pages: the kids corner (Animated/Real/Complete × language) or an item with its own `sections`.
+  const ownSections = Boolean(item.sections?.length);
+  const sectionTabs = item.sections?.length ? item.sections : SECTION_TABS;
+  const sectioned = ownSections || item.entries.some((e) => e.section);
   const tabbed = item.entries.some((e) => e.lang);
   const filtered = item.entries.filter((e) => {
     if (sectioned && e.section !== activeSection) return false;
@@ -101,12 +97,12 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
   });
   // Animated + Kids Videos follow the owner's Names order (stable: unlisted titles keep their place at the end).
   const visibleEntries =
-    sectioned && activeSection !== 'complete'
+    sectioned && !ownSections && activeSection !== 'complete'
       ? [...filtered].sort((a, b) => kidsNameRank(a.t) - kidsNameRank(b.t) || 0)
       : filtered;
   const firstVideo = configured ? visibleEntries.find((e) => e.video) : undefined;
   // Video collections (series, kids) render as a thumbnail grid; text sections stay a list.
-  const isVideoCollection = item.entries.some((e) => e.video !== undefined);
+  const isVideoCollection = ownSections || item.entries.some((e) => e.video !== undefined);
 
   const stats = [
     { val: t({ ar: item.stat1, en: item.stat1En }), label: t({ ar: 'المحتوى', en: 'Content' }) },
@@ -165,7 +161,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
           {sectioned && !sectionChosen ? (
             /* Kids corner landing → one card per section, styled like the library cards */
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {SECTION_TABS.map((sec) => {
+              {sectionTabs.map((sec) => {
                 const count = item.entries.filter((e) => e.section === sec.id).length;
                 return (
                   <button
@@ -215,7 +211,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
 
           {sectioned && (() => {
             // Only the chosen section's own options show; the other sections are reached via the cards.
-            const sec = SECTION_TABS.find((s) => s.id === activeSection);
+            const sec = sectionTabs.find((s) => s.id === activeSection);
             return sec ? (
               <div className="mb-4 border-b border-border pb-2.5 flex items-center gap-2.5">
                 <span className="text-xl text-secondary-dark" aria-hidden>{sec.icon}</span>
