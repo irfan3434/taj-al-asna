@@ -307,10 +307,10 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                 const playable = Boolean(ent.video) && configured;
                 const thumb = ent.video ? streamThumbnail(ent.video) : '';
                 const cardClass =
-                  'group block w-full text-start overflow-hidden rounded-[16px] bg-cream-light border border-border transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_14px_32px_rgba(13,70,52,0.12)]';
+                  'group flex flex-col w-full text-start overflow-hidden rounded-[16px] bg-cream-light border border-border transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_14px_32px_rgba(13,70,52,0.12)]';
                 const card = (
                   <>
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-primary to-primary-dark">
+                    <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-gradient-to-br from-primary to-primary-dark">
                       {thumb ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -332,7 +332,7 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                         </div>
                       )}
                     </div>
-                    <div className="p-3.5 flex items-center gap-2.5">
+                    <div className="p-3.5 w-full flex-1 flex items-center gap-2.5">
                       <div className="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-primary to-primary-mid grid place-items-center font-cormorant text-xs font-bold text-secondary-light">
                         {i + 1}
                       </div>
