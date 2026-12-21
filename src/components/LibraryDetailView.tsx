@@ -336,7 +336,10 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                       <div className="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-primary to-primary-mid grid place-items-center font-cormorant text-xs font-bold text-secondary-light">
                         {i + 1}
                       </div>
-                      <div className="flex-1 min-w-0 font-naskh font-semibold text-primary group-hover:text-secondary-dark transition-colors truncate">
+                      <div
+                        title={title}
+                        className={`flex-1 min-w-0 font-naskh font-semibold text-primary group-hover:text-secondary-dark transition-colors ${ownSections ? 'line-clamp-2' : 'truncate'}`}
+                      >
                         {title}
                       </div>
                     </div>
