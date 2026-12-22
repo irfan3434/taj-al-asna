@@ -14,14 +14,15 @@ interface HomeViewProps {
   names: Array<{ n: number; ar: string; tr: string; en: string; da: string }>;
 }
 
-const HERO_CENTER_IDX = 92; // النور — rests statically inside the ring
+const HERO_CENTER_IDX = 85; // النور — rests statically inside the ring
 const HERO_CORNERS: { idx: number; pos: string }[] = [
-  { idx: 0, pos: 'top-[18%] left-[6%]' },     // الرحمن
-  { idx: 1, pos: 'top-[18%] right-[6%]' },    // الرحيم
-  { idx: 55, pos: 'bottom-[20%] left-[6%]' }, // الحميد
-  { idx: 46, pos: 'bottom-[20%] right-[6%]' },// الودود
+  { idx: 2, pos: 'top-[18%] left-[6%]' },     // الرحمن
+  { idx: 3, pos: 'top-[18%] right-[6%]' },    // الرحيم
+  { idx: 40, pos: 'bottom-[20%] left-[6%]' }, // الحميد
+  { idx: 38, pos: 'bottom-[20%] right-[6%]' },// الودود
 ];
-const FEATURED_NAMES_INDICES = [0, 1, 2, 3, 4, 7, 16, 18];
+// Ar-Rahman, Ar-Raheem, Al-Malik, Al-Quddus, As-Salam, Al-Aziz, Ar-Razzaq, Al-Alim (positions in names.ts)
+const FEATURED_NAMES_INDICES = [2, 3, 4, 5, 7, 10, 20, 22];
 
 const COUNTERS: { target: number; suffix: string; label: Bi }[] = [
   { target: 99, suffix: '', label: { ar: 'اسمًا من أسماء الله', en: 'Divine Names' } },

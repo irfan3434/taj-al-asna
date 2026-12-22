@@ -19,16 +19,16 @@ export default function DetailView({
   const heading = isAr ? 'font-amiri' : 'font-cormorant';
 
   const currentIndex = names.findIndex((n) => n.n === name.n);
-  const prevIndex = (currentIndex - 1 + 99) % 99;
-  const nextIndex = (currentIndex + 1) % 99;
+  const prevIndex = (currentIndex - 1 + names.length) % names.length;
+  const nextIndex = (currentIndex + 1) % names.length;
 
   const strippedName = name.ar.replace(/[ًٌٍَُِّْ]/g, '');
 
   const relatedIndices = [
-    (currentIndex - 2 + 99) % 99,
-    (currentIndex - 1 + 99) % 99,
-    (currentIndex + 1) % 99,
-    (currentIndex + 2) % 99,
+    (currentIndex - 2 + names.length) % names.length,
+    (currentIndex - 1 + names.length) % names.length,
+    (currentIndex + 1) % names.length,
+    (currentIndex + 2) % names.length,
   ];
 
   return (
