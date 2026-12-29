@@ -15,6 +15,8 @@ export interface LibraryEntry {
   merge?: '10' | '20' | '99';
   /** Public path to an audio file (e.g. '/audio/foo.mp3') — renders an inline audio player. */
   audio?: string;
+  /** Internal link (e.g. '/assistant') — the row opens that page when clicked. */
+  href?: string;
 }
 
 /** A section card inside a library item (its videos are the entries whose `section` is this id). */
@@ -303,11 +305,13 @@ export const libraryData: LibraryItem[] = [
     aboutEn: "A comprehensive text encyclopedia gathering for each Name its linguistic meaning, religious significance, and evidence from the Qur'an and Sunnah, with sourcing and scholars' statements. A trusted reference for researchers and students.",
     stat1: '٢٤٠ مقالاً', stat1En: '240 articles', stat2: 'مصادر موثّقة', stat2En: 'Documented sources', stat3: 'تخريج كامل', stat3En: 'Full sourcing',
     entries: [
-      { t: 'مدخل: معنى «الإحصاء» في حديث الأسماء', meta: 'مقال', tEn: 'Intro: the meaning of “ihsa” in the hadith of the Names', metaEn: 'Article' },
-      { t: 'الفرق بين الرحمن والرحيم', meta: 'مقال', tEn: 'The difference between Ar-Rahman and Ar-Raheem', metaEn: 'Article' },
-      { t: 'أسماء الله في آية الكرسي', meta: 'مقال', tEn: "Allah's Names in Ayat al-Kursi", metaEn: 'Article' },
-      { t: 'الأسماء المقترنة: العزيز الحكيم', meta: 'مقال', tEn: 'Paired Names: Al-Aziz, Al-Hakim', metaEn: 'Article' },
-      { t: 'الأسماء الواردة في خواتيم السور', meta: 'مقال', tEn: 'Names appearing at the ends of surahs', metaEn: 'Article' },
+      { t: 'المعنى اللغوي لكل اسم من أسماء الله الحسنى', meta: 'معنى', tEn: "The linguistic meaning of each of Allah's Beautiful Names", metaEn: 'Meaning', href: '/names' },
+      { t: 'الجذر اللغوي والاشتقاقات', meta: 'لغة', tEn: "Linguistic roots and derivations", metaEn: 'Language', href: '/assistant' },
+      { t: 'دلالات الاسم وآثاره الإيمانية', meta: 'دلالات', tEn: "The Name's significance and its effects on faith", metaEn: 'Significance', href: '/assistant' },
+      { t: 'الآيات القرآنية الواردة في الاسم', meta: 'آيات', tEn: "Quranic verses in which the Name appears", metaEn: 'Verses', href: '/assistant' },
+      { t: 'الأحاديث النبوية والشواهد', meta: 'أحاديث', tEn: "Prophetic hadiths and evidence", metaEn: 'Hadiths', href: '/assistant' },
+      { t: 'الفروق بين الأسماء المتقاربة في المعنى', meta: 'فروق', tEn: "Differences between Names close in meaning", metaEn: 'Differences', href: '/assistant' },
+      { t: 'المراجع والمصادر العلمية من كتاب التاج الأسنى', meta: 'مراجع', tEn: "Scholarly references and sources from the Al-Taj Al-Asna book", metaEn: 'References', href: '/assistant' },
     ],
   },
   {
@@ -948,11 +952,13 @@ export const libraryData: LibraryItem[] = [
     aboutEn: 'A platform for researchers offering advanced search tools across texts and sources, precise indexing of verses and hadiths related to the Beautiful Names, with export and citation.',
     stat1: 'مصادر معتمدة', stat1En: 'Accredited sources', stat2: 'بحث متقدّم', stat2En: 'Advanced search', stat3: 'تصدير واستشهاد', stat3En: 'Export & citation',
     entries: [
-      { t: 'محرّك البحث في شواهد الأسماء', meta: 'أداة', tEn: "Search engine for the Names' evidence", metaEn: 'Tool' },
-      { t: 'فهرس الآيات حسب الاسم', meta: 'فهرس', tEn: 'Index of verses by Name', metaEn: 'Index' },
-      { t: 'مكتبة المخطوطات والمراجع', meta: 'مكتبة', tEn: 'Library of manuscripts and references', metaEn: 'Library' },
-      { t: 'أداة المقارنة بين أقوال المفسّرين', meta: 'أداة', tEn: "Tool to compare exegetes' statements", metaEn: 'Tool' },
-      { t: 'مولّد الاستشهادات الأكاديمية', meta: 'أداة', tEn: 'Academic citation generator', metaEn: 'Tool' },
+      { t: 'بحث متقدم من مجلدات كتاب التاج الأسنى الأربعة', meta: 'بحث', tEn: "Advanced search across the four volumes of the Al-Taj Al-Asna book", metaEn: 'Search', href: '/assistant' },
+      { t: 'البحث عن اسم معين أو كلمة أو جذر لغوي', meta: 'بحث', tEn: "Search for a Name, a word, or a linguistic root", metaEn: 'Search', href: '/names' },
+      { t: 'البحث في الآيات القرآنية والأحاديث من مجلدات كتاب التاج الأسنى', meta: 'بحث', tEn: "Search Quranic verses and hadiths from the volumes of the Al-Taj Al-Asna book", metaEn: 'Search', href: '/assistant' },
+      { t: 'مقارنة المعاني بين أسماء الله الحسنى', meta: 'مقارنة', tEn: "Compare meanings across the Beautiful Names of Allah", metaEn: 'Compare', href: '/assistant' },
+      { t: 'استخراج الشواهد والنصوص العلمية من كتاب التاج الأسنى', meta: 'استخراج', tEn: "Extract evidence and scholarly texts from the Al-Taj Al-Asna book", metaEn: 'Extract', href: '/assistant' },
+      { t: 'توثيق المراجع والمصادر من مجلدات كتاب التاج الأسنى', meta: 'توثيق', tEn: "Document references and sources from the volumes of the Al-Taj Al-Asna book", metaEn: 'Citation', href: '/assistant' },
+      { t: 'مساعد بحث ذكي للإجابة عن الاستفسارات بالاعتماد على محتوى الكتاب', meta: 'مساعد ذكي', tEn: "A smart research assistant that answers questions based on the book's content", metaEn: 'AI assistant', href: '/assistant' },
     ],
   },
   {

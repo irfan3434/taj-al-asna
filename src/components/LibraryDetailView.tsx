@@ -417,6 +417,10 @@ export default function LibraryDetailView({ item }: LibraryDetailViewProps) {
                   >
                     {inner}
                   </button>
+                ) : ent.href ? (
+                  <Link key={i} href={ent.href} className={rowClass}>
+                    {inner}
+                  </Link>
                 ) : (
                   <div key={i} className={rowClass}>
                     {inner}
